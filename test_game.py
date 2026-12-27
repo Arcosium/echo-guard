@@ -103,10 +103,12 @@ def test_booth(browser, width, height):
     button = page.locator("#again")
     box = button.bounding_box()
     page.touchscreen.tap(box["x"]+box["width"]/2, box["y"]+box["height"]/2)
+    # Chromium processes native touch and key events on real time, outside the simulated clock.
+    page.wait_for_timeout(700)
     at(42700,"result")
     shot("result")
     if width==1440:
-        page.keyboard.press("Space")
+        page.keyboard.press("Space", delay=55)
     else:
         button.tap()
     assert page.evaluate("state==='fly'")

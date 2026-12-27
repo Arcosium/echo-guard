@@ -1,15 +1,12 @@
-"""Bundle the six runtime assets as a single offline HTML file."""
-from base64 import b64encode
+"""Build an offline game. Point NODE_PATH at node_modules with three and esbuild."""
+import os, subprocess, base64
 from pathlib import Path
-
-root = Path(__file__).parent
-page = (root / "index.html").read_text(encoding="utf-8")
-svg = b64encode((root / "courier.svg").read_bytes()).decode("ascii")
-page = page.replace("courier.svg", "data:image/svg+xml;base64," + svg)
-css = (root / "style.css").read_text(encoding="utf-8")
-page = page.replace('<link rel="stylesheet" href="style.css">', f'<style>{css}</style>')
-for name in ("course", "engine", "game"):
-    code = (root / f"{name}.js").read_text(encoding="utf-8")
-    page = page.replace(f'<script src="{name}.js"></script>', f'<script>{code}</script>')
-assert '<script src=' not in page and 'href="style.css"' not in page and 'src="courier.svg"' not in page
-Path("EchoGuard.html").write_text(page, encoding="utf-8")
+modules=Path(os.environ['NODE_PATH'])
+bundle=subprocess.check_output([modules/'.bin/esbuild','range.js','--bundle','--minify','--format=iife','--global-name=Hangar'],text=True)
+s=Path('template.html').read_text().replace('courier.svg','data:image/svg+xml;base64,'+base64.b64encode(Path('courier.svg').read_bytes()).decode())
+s=s.replace('<link rel="stylesheet" href="style.css">','<style>'+Path('style.css').read_text()+'</style>')
+for name in ['course','engine','range','game']:
+ code=bundle if name=='range' else Path(name+'.js').read_text()
+ s=s.replace('<script src="'+name+'.js"></script>','<script>'+code.replace('</script','<\\/script')+'</script>')
+assert '<script src=' not in s
+Path('index.html').write_text(s+'\n<!-- Three.js\n'+(modules/'three/LICENSE').read_text()+'-->\n')

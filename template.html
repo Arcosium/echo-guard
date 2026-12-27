@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Echo Guard | Strike Team</title>
+<link rel="icon" href="courier.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game" data-state="home">
+  <canvas id="sky" aria-label="Strafe for gold and shoot red drones. Replay as the tank to protect your earlier run."></canvas>
+  <header>
+    <button id="reset" aria-label="End run and return to title" hidden>× Exit</button>
+    <div id="brand"><i></i> ARKA <span>ARCADE</span></div>
+    <button id="sound" aria-pressed="false">Sound off</button>
+  </header>
+  <section id="home">
+    <div class="copy">
+      <b class="tag">RANGE 08 &nbsp; / &nbsp; SOLO CO-OP</b>
+      <h1>ECHO<br><span>GUARD</span></h1>
+      <p>Strike as RIFT. Rewind.<br>Cover your run as ATLAS.</p>
+      <button class="launch" id="start">Start run <span>➜</span></button>
+      <div class="keys">A / D to move &nbsp; · &nbsp; Hold to fire &nbsp; · &nbsp; Space to shield</div>
+    </div>
+    <aside id="board"></aside>
+  </section>
+  <section id="hud" hidden>
+    <div class="metrics"><strong id="phase"></strong><strong id="timer"></strong><strong id="cargo"></strong></div>
+    <div id="track"><div id="progress"></div></div>
+    <div id="cue"></div><div id="hint"></div>
+    <div id="weapon"></div><button id="view" aria-pressed="false" aria-label="First person view" title="Switch camera (V)">1st person</button>
+    <div id="reticle"></div>
+    <div id="move"><button id="left" aria-label="Strafe left">◀</button><button id="right" aria-label="Strafe right">▶</button></div>
+    <button id="charges" aria-label="Deploy shield"></button>
+  </section>
+  <section id="rewind" hidden><h2>REWIND</h2><strong>ATLAS &nbsp; / &nbsp; TANK</strong><p>Shoot red bolts or shield RIFT.</p></section>
+  <section id="result" hidden>
+    <div class="panel">
+      <b class="tag">RANGE COMPLETE</b>
+      <h2 id="score"></h2>
+      <div id="tally"></div><div id="difference"></div>
+      <div id="ranking"></div>
+      <button id="again" class="launch">Run again <span>➜</span></button>
+      <div id="timeout"></div>
+    </div>
+  </section>
+  <div id="announcement" role="status" aria-live="polite"></div>
+</main>
+<script src="course.js"></script>
+<script src="engine.js"></script>
+<script src="range.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

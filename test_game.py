@@ -1,4 +1,4 @@
-"""Offline browser acceptance. Start ./run.sh before running pytest."""
+"""Offline browser acceptance tests for the bundled index.html."""
 import json
 import os
 from pathlib import Path
@@ -6,7 +6,7 @@ import pytest
 from playwright.sync_api import sync_playwright
 from course import build
 
-URL = os.environ.get("GAME_URL", "http://127.0.0.1:8934/")
+URL = os.environ.get("GAME_URL", Path("index.html").resolve().as_uri())
 ROOT = Path(__file__).parent
 
 
@@ -77,8 +77,9 @@ def test_booth(browser, width, height):
             page.screenshot(path=f'{os.environ["SHOTS"]}/{width}-{name}.png')
     shot("home")
     page.locator("#start").tap()
-    page.mouse.move(width*.25,height*.55)
+    page.keyboard.down("KeyA")
     at(2750,"fly")
+    page.keyboard.up("KeyA")
     assert page.evaluate("flight.x") < 0
     page.keyboard.press("Escape")
     assert page.evaluate("flight===null && !ranks.length")
@@ -89,8 +90,7 @@ def test_booth(browser, width, height):
     shot("rewind")
     at(29900,"guard")
     shot("guard")
-    header = page.locator("header").bounding_box()
-    page.touchscreen.tap(width//2,header["y"]+header["height"]/2)
+    page.locator("#charges").tap()
     at(30400,"guard")
     shot("block")
     at(41950,"guard")
@@ -176,4 +176,45 @@ def test_hidden_frame(browser):
     frame.locator("#start").click()
     frame.wait_for_function("flight.tick>0", timeout=3000)
     assert not errors
+    page.close()
+
+
+def test_weapons(browser):
+    page=browser.new_page(viewport=dict(width=900,height=560))
+    page.add_init_script("window.clock=0;performance.now=()=>clock;requestAnimationFrame=()=>0")
+    page.goto(URL)
+    page.evaluate('start();clock=1000;draw()')
+    def aim_at(condition):
+        # Find a screen point in the visible hit area, then fire through real pointer events.
+        point=page.evaluate("""()=>{
+          const points=[];
+          for(let y=.74;y>-.6;y-=.024)for(let x=-.84;x<=.84;x+=.024){
+            const s=world.shoot(flight,{x,y});
+            if("""+condition+""")points.push([x,y]);
+          }
+          if(!points.length)return null;
+          return [w*(1+points.reduce((n,p)=>n+p[0],0)/points.length)/2,
+                  h*(1-points.reduce((n,p)=>n+p[1],0)/points.length)/2];
+        }""")
+        assert point,condition
+        page.mouse.move(*point)
+        page.mouse.down()
+    aim_at('s.id===0')
+    page.evaluate("clock=1200;draw()")
+    page.mouse.up()
+    assert page.evaluate('flight.down.has(0)&&flight.shots.length===3&&trigger===null')
+    page.keyboard.press('v')
+    page.evaluate('clock=20000;draw();clock=22000;draw();clock=23000;draw()')
+    assert page.evaluate("flight.firstKills===1&&flight.echoShots.length===3&&flight.down.size===0")
+    aim_at('s.id===0')
+    page.mouse.up()
+    assert page.evaluate('flight.down.size===1&&flight.shots.length===1')
+    page.evaluate('clock=29800;draw()')
+    aim_at('s.intercept===498')
+    page.mouse.up()
+    page.evaluate('clock=30350;draw()')
+    assert page.evaluate("flight.blocks===1&&flight.charges===3&&flight.stopped.has(498)")
+    page.keyboard.press("Space")
+    page.evaluate("clock=42000;draw()")
+    assert page.evaluate("flight.blocks===2&&flight.charges===2&&ranks[0]===flight.first+4")
     page.close()

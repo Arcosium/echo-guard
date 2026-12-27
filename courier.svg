@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 370">
+ <defs>
+  <linearGradient id="shell" x2=".25" y2="1"><stop stop-color="white"/><stop offset=".68" stop-color="#dcf4ff"/><stop offset="1" stop-color="#84b7df"/></linearGradient>
+  <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#235787"/><stop offset="1" stop-color="#071938"/></linearGradient>
+  <g id="arm" stroke="#0b2346" stroke-width="7" stroke-linejoin="round">
+   <path d="M181 165L98 122 35 69 14 81 38 158 154 238Z" fill="url(#shell)"/>
+   <path d="M38 155L18 89 50 118 66 173Z" fill="#ffac23" stroke="none"/>
+   <path d="M116 206l-38 12-7 36 25 29 39-1 13-54Z" fill="#134779"/>
+   <path d="M53 184l33-30 47 10 22 39-6 49-40 20-50-19-16-36Z" fill="url(#shell)"/>
+   <path d="M45 212l22 27 52 10 30-22-1 24-38 19-49-18Z" fill="#2874bb" stroke="none"/>
+   <path d="M83 168l27 4-12 28-30-7Z" fill="#ffb029" stroke-width="4"/>
+   <path d="M95 282l13 48 12-48" fill="#5ff5ff" stroke="none"/>
+  </g>
+ </defs>
+ <use href="#arm"/><use href="#arm" transform="translate(500) scale(-1 1)"/>
+ <g stroke="#0b2346" stroke-width="8" stroke-linejoin="round">
+  <path d="M190 207l-14 50 25 72h98l25-72-14-50Z" fill="#174c83"/>
+  <path d="M210 330l40 39 40-39" fill="#9ffcff" stroke="none"/>
+  <rect x="186" y="235" width="128" height="84" rx="15" fill="#f19014"/>
+  <path d="M188 254v-21h124v21Z" fill="#ffcb42"/>
+  <path d="M230 236h40v83h-40Z" stroke-width="4" fill="#ffe188"/>
+  <path d="M234 285l16-15 16 15m-16-11v28" stroke-width="6" fill="none"/>
+  <path d="M233 58V24h34v33" fill="#ff9b18"/>
+  <circle cx="250" cy="23" r="14" fill="#ffbb27" stroke-width="6"/>
+  <rect x="122" y="55" width="256" height="185" rx="78" fill="url(#shell)"/>
+  <path d="M139 114Q157 71 205 69H302Q343 70 357 108L300 89H200Z" fill="white" stroke="none"/>
+  <path d="M212 58l14 29h48l14-29" fill="#ffa725" stroke-width="5"/>
+  <rect x="147" y="103" width="206" height="111" rx="53" fill="url(#glass)"/>
+  <path d="M165 155Q169 117 208 116H300Q328 117 333 135Q304 126 266 132Z" fill="#4f8ebf" stroke="none"/>
+  <path d="M200 144v28m100-28v28" stroke="#69faff" stroke-width="22" stroke-linecap="round"/>
+  <path d="M235 177q15 15 30 0" stroke="#72fcff" fill="none" stroke-width="6" stroke-linecap="round"/>
+  <path d="M121 127q-20 1-20 26v17q0 20 21 20Zm258 0q20 1 20 26v17q0 20-21 20Z" fill="#ffa61e" stroke-width="6"/>
+ </g>
+</svg>

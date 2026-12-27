@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Echo Guard | Solo Co-op</title>
+<link rel="icon" href="courier.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game" data-state="home">
+  <canvas id="sky" aria-label="Five flight lanes. Collect gold crates and shield against red cannon blasts."></canvas>
+  <header>
+    <button id="reset" aria-label="End run and return to title" hidden>× Exit</button>
+    <div id="brand"><i></i> ARKA <span>ARCADE</span></div>
+    <button id="sound" aria-pressed="false">Sound off</button>
+  </header>
+  <section id="home">
+    <div class="copy">
+      <b class="tag">SOLO CO-OP &nbsp; / &nbsp; 50 SEC</b>
+      <h1>ECHO<br><span>GUARD</span></h1>
+      <p>Fly the route. Rewind time.<br>Protect the pilot you were.</p>
+      <button class="launch" id="start">Start run <span>➜</span></button>
+      <div class="keys">Move to steer &nbsp; / &nbsp; Click to shield</div>
+    </div>
+    <img id="hero" src="courier.svg" alt="A smiling cargo drone carrying a gold crate">
+    <aside id="board"></aside>
+  </section>
+  <section id="hud" hidden>
+    <div class="metrics"><strong id="phase"></strong><strong id="timer"></strong><strong id="cargo"></strong></div>
+    <div id="track"><div id="progress"></div></div>
+    <div id="hint"></div>
+    <div id="charges"></div>
+  </section>
+  <section id="rewind" hidden><h2>REWIND</h2><strong>Same route. Three shields.</strong><p>Tap just before impact.</p></section>
+  <section id="result" hidden>
+    <div class="panel">
+      <b class="tag">DELIVERY COMPLETE</b>
+      <h2 id="score"></h2>
+      <div id="difference"></div>
+      <div id="ranking"></div>
+      <button id="again" class="launch">Fly again <span>➜</span></button>
+      <div id="timeout"></div>
+    </div>
+  </section>
+  <div id="announcement" role="status" aria-live="polite"></div>
+</main>
+<script src="course.js"></script>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
